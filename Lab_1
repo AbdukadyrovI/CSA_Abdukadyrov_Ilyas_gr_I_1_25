@@ -1,0 +1,92 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "russian");
+    int vibor;
+
+    cout << "Программа перевода чисел\n";
+    cout << "=======================\n\n";
+
+    while (true) {
+        cout << "Что вы хотите сделать?\n";
+        cout << "1. Из троичной в десятичную\n";
+        cout << "2. Из десятичной в троичную\n";
+        cout << "3. Выйти\n";
+        cout << "Введите номер: ";
+        cin >> vibor;
+
+        if (vibor == 1) {
+            
+            string troichnoe;
+            cout << "Введите троичное число (только 0,1,2): ";
+            cin >> troichnoe;
+
+            
+            bool oshibka = false;
+            for (int i = 0; i < troichnoe.length(); i++) {
+                char c = troichnoe[i];
+                if (c != '0' && c != '1' && c != '2') {
+                    oshibka = true;
+                    break;
+                }
+            }
+
+            if (oshibka) {
+                cout << "Ошибка! В троичном числе могут быть только цифры 0,1,2\n\n";
+                continue;
+            }
+
+            
+            int stepen = 1;
+            int desyatichnoe = 0;
+
+            
+            for (int i = troichnoe.length() - 1; i >= 0; i--) {
+                int cifra = troichnoe[i] - '0'; 
+                desyatichnoe = desyatichnoe + cifra * stepen;
+                stepen = stepen * 3; 
+            }
+
+            cout << "Троичное " << troichnoe << " = " << desyatichnoe << " в десятичной\n\n";
+        }
+        else if (vibor == 2) {
+            
+            int desyatichnoe;
+            cout << "Введите десятичное число: ";
+            cin >> desyatichnoe;
+
+            if (desyatichnoe < 0) {
+                cout << "Ошибка! Число должно быть неотрицательным\n\n";
+                continue;
+            }
+
+            if (desyatichnoe == 0) {
+                cout << "Десятичное 0 = 0 в троичной\n\n";
+                continue;
+            }
+
+            
+            string troichnoe = "";
+            int chislo = desyatichnoe;
+
+            while (chislo > 0) {
+                int ostatok = chislo % 3; 
+                troichnoe = to_string(ostatok) + troichnoe; 
+                chislo = chislo / 3; 
+            }
+
+            cout << "Десятичное " << desyatichnoe << " = " << troichnoe << " в троичной\n\n";
+        }
+        else if (vibor == 3) {
+            cout << "Выход из программы. До свидания!\n";
+            break;
+        }
+        else {
+            cout << "Неверный выбор! Попробуйте снова.\n\n";
+        }
+    }
+
+    return 0;
+}
